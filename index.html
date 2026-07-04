@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Card Catalog — Block Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="reading-room">
+
+  <div class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div class="pull" id="themeToggle" title="Toggle Reading Room / After Hours">
+        <span class="pull-string"></span>
+        <span class="pull-knob"></span>
+      </div>
+      <h1 class="stamp-title">CARD&nbsp;CATALOG</h1>
+      <p class="drawer-sub">a block-note keeper</p>
+    </div>
+
+    <button class="new-card-btn" id="newNoteBtn">
+      <span>+</span> FILE NEW CARD
+    </button>
+
+    <div class="tabs" id="noteList"></div>
+
+    <div class="drawer-foot">
+      <span id="cardCount">0 cards filed</span>
+    </div>
+  </div>
+
+  <main class="reading-table">
+    <div class="table-inner">
+      <header class="note-header" id="noteHeader">
+        <input type="text" id="noteTitle" class="note-title-input" placeholder="Untitled Card" />
+        <div class="note-meta">
+          <span id="noteDate">—</span>
+          <button class="export-btn" id="exportBtn" title="Export this card as Markdown">STAMP TO .MD</button>
+          <button class="delete-btn" id="deleteBtn" title="Discard this card">DISCARD</button>
+        </div>
+      </header>
+
+      <div class="card-stack" id="cardStack"></div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-punch"></div>
+        <p>No card selected.</p>
+        <p class="empty-sub">File a new card from the drawer, or pick one from the tabs.</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="slash-menu" id="slashMenu" hidden>
+    <div class="slash-menu-label">CHOOSE A CARD TYPE</div>
+    <button data-type="paragraph"><span class="tag">PARA.</span> Paragraph</button>
+    <button data-type="heading"><span class="tag">HEAD.</span> Heading</button>
+    <button data-type="todo"><span class="tag">TODO</span> Checklist item</button>
+    <button data-type="quote"><span class="tag">QUOT.</span> Quote</button>
+    <button data-type="code"><span class="tag">CODE</span> Code line</button>
+    <button data-type="divider"><span class="tag">DIV.</span> Divider</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
